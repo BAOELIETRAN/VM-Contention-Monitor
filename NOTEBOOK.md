@@ -613,3 +613,29 @@ Phase 2:
         - fix: keep the core always busy with our program.
             - but this is not feasible for the daemon, as the daemon is a background helper --> can not keep the core all the time.
 - some files in linux are read only --> read them with fstream with std::ios::in.
+- shared last-level cache contention:
+    - when multiple CPU cores compete for space and bandwidth in the shared L3 cache, evicting each other's active data.
+- noisy neighbor cache interference:
+    - a core can have a work such that it contains a lot of data in cache that is rarely used again, and that core streams that data into cache.
+    - the victim's hot data get evicted as the aggressor pushes new data into the cache.
+    - --> victim needs to pay for the L3 cache miss.
+    - no benefit of keeping data of aggressor in cache, as they are rarely used again.
+- bubble-up (google research):
+    - on multi-core systems, we want to isolate the high-priority, latency-sensitive tasks with other tasks:
+        - in the past, we over-provide computing resources to do that.
+        - but doing that needs a lot of resource, rather; we need to find a way to predict performance degradation due to contention of shared resources.
+    - bubble-up can predict the performance degradation due to the contention of shared resources.
+    - tldr:
+        - for latency-sensitive tasks, in the past, they will need to each of them in 1 server --> low resource utilization.
+        - we want to put other jobs on those servers as well, but that can lead to noisy neighbor cache interference.
+            - --> they buy new servers for those other jobs.
+        - bubble-up solve that by predicting how much a batch job will slow down a latency-sensitive task before putting batch job on the same server with the task.
+- thrasher:
+    - build a thrasher running at the same time with the probe.
+    - the thrasher needs to have buffer size > L3 cache --> it can keep bringing new data into cache --> can possibly kick data of the probe.
+    - we can see the jump on the graph in avg load time.
+    - assume off = only probe and on = probe + thrasher:
+        - we will need to run a chain off-on several times (e.g. off-on-off-on-...) to better see the gap between each phase. (as background stuff can cause the gap to be hard to see --> run several times can help us better see it). 
+    - if the size of buffer for the probe is too big (more than L3 cache size) --> eviction happens everytime --> adding another process (thrasher) won't change much -- can not show any clear gap in avg load time.
+    - but because we also have background processes running --> if we want to see the gap --> the avg load time of thrasher need to be bigger than the probe's normal variation of the "off" phase.
+        - e.g. off median is 105 with wobble of ± 15, then avg load time of thrasher can be 230 (> 105 + 15).
