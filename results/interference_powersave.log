@@ -1,0 +1,66 @@
+date: 2026-12-04T11:19:53-05:00
+probe_cpu=2 thrasher_cpu=3 tuned=yes
+uncore min/max (kHz): 4600000/4600000
+== size=1048576 phase=1 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 38000
+== size=1048576 phase=2 thrasher=on ==
+TSC freq (GHz): 3.30239
+Num loads per call: 34000
+== size=1048576 phase=3 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 25000
+== size=1048576 phase=4 thrasher=on ==
+TSC freq (GHz): 3.30239
+Num loads per call: 37000
+== size=1048576 phase=5 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 22000
+== size=1048576 phase=6 thrasher=on ==
+TSC freq (GHz): 3.30239
+Num loads per call: 37000
+== size=1048576 phase=7 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 51000
+== size=4194304 phase=1 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 10000
+== size=4194304 phase=2 thrasher=on ==
+TSC freq (GHz): 3.30239
+Num loads per call: 9000
+== size=4194304 phase=3 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 18000
+== size=4194304 phase=4 thrasher=on ==
+TSC freq (GHz): 3.30239
+Num loads per call: 19000
+== size=4194304 phase=5 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 19000
+== size=4194304 phase=6 thrasher=on ==
+TSC freq (GHz): 3.30239
+Num loads per call: 17000
+== size=4194304 phase=7 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 7000
+== size=6291456 phase=1 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 9000
+== size=6291456 phase=2 thrasher=on ==
+TSC freq (GHz): 3.30239
+Num loads per call: 13000
+== size=6291456 phase=3 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 11000
+== size=6291456 phase=4 thrasher=on ==
+TSC freq (GHz): 3.30239
+Num loads per call: 9000
+== size=6291456 phase=5 thrasher=off ==
+TSC freq (GHz): 3.30239
+Num loads per call: 15000
+== size=6291456 phase=6 thrasher=on ==
+TSC freq (GHz): 3.30239
+Num loads per call: 9000
+== size=6291456 phase=7 thrasher=off ==
+TSC freq (GHz): 3.3024
+Num loads per call: 15000

@@ -160,7 +160,7 @@ std::size_t cache_probe::rec_buffer_size(){
     if (!index_founded || !size_founded){
         throw std::runtime_error("Can not determine L3 cache size");
     }
-    return l3_cache_size / 2;
+    return l3_cache_size / 3;
 }
 
 double cache_probe::measure_load(){

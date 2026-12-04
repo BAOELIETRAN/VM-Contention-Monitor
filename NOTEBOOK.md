@@ -633,9 +633,43 @@ Phase 2:
 - thrasher:
     - build a thrasher running at the same time with the probe.
     - the thrasher needs to have buffer size > L3 cache --> it can keep bringing new data into cache --> can possibly kick data of the probe.
+    - while the cache probe run 1ms and idle for 100ms, the thrasher runs non-stop.
+    - also the thrasher needs to bring multiple data into cache at once --> can kick more probe's data out.
     - we can see the jump on the graph in avg load time.
     - assume off = only probe and on = probe + thrasher:
         - we will need to run a chain off-on several times (e.g. off-on-off-on-...) to better see the gap between each phase. (as background stuff can cause the gap to be hard to see --> run several times can help us better see it). 
     - if the size of buffer for the probe is too big (more than L3 cache size) --> eviction happens everytime --> adding another process (thrasher) won't change much -- can not show any clear gap in avg load time.
     - but because we also have background processes running --> if we want to see the gap --> the avg load time of thrasher need to be bigger than the probe's normal variation of the "off" phase.
         - e.g. off median is 105 with wobble of ± 15, then avg load time of thrasher can be 230 (> 105 + 15).
+    - the probe: disturb as little as possible.
+    - the thrasher: disturb as much as possible.
+    - we want the thrasher to have multiple misses at the same time --> it can bring more cache lines to cache --> can kick more cache lines of probe out.
+        - we will access number in random order.
+        - if we access in sequential order --> the CPU will detect streaming --> it will evict thrasher's old data --> will not affect on the probe.
+    - unsigned numbers in C++ when overflow are guaranteed to be wrapped around.
+- analyze inference.png:
+    - when we run the perf to see the % of cache misses when thrasher is on and off, it shows that cache misses is higher when thrasher is on --> good.
+    - but one thing we did not expect is that the ns per load when thrasher is on is actually lower than that when the thrasher is off. It can be explained that when thrasher is off, CPU is in busy wait so it is still working hard (like the graph of "probe buffer 4MB shows"), but the CPU will bring new data after 100ms busy wait --> in the mean time caches do nothing, but we already pin the freqency for caches --> they will not be off --> likely: what after L3 are off: chip fabric and RAM --> slower load next time, while when the CPU runs both probe and thrasher at the same time, it needs to work continuously.
+        - we can see that the graph of 1MB shows the trend we expected as size of buffer of 1MB --> it is inside L1 cache and L2 cache --> CPU does not need to go past L3 cache to get new data all the time.
+        - --> CPU only needs to go pass L3 a few times to get data --> the median is fast.
+        - 1 MB: slower with the thrasher on (9.45 --> 10.9 ns, in every on phase):
+            - 1 MB fits in the probe core's own L2 --> most loads are L2 hits.
+            - but the thrasher still evicts some probe lines from L2 (L2 misses 6% --> 14%):
+                - the chip keeps a shared list (snoop filter) of which lines are in each core's L2.
+                why: if one core changes a line, every other core holding a copy of it must be
+                told, otherwise they would keep reading the old value (cache coherence).
+                the list tells the chip which cores to notify.
+                - rule: a line may only stay in an L2 if the list knows about it
+                (an unlisted copy would never be updated --> wrong data).
+                - the list has limited room; the thrasher's millions of lines fill it up.
+                - to make room, the list drops entries, including entries for probe lines
+                --> those lines must also be removed from the probe's L2 (back-invalidation).
+                - (likely cause: Intel uses snoop filters like this, but doesn't publish
+                the exact design of this chip.)
+            - each miss costs ~3x an L2 hit, and every call (~40k loads) has more misses
+            --> every call is slower --> the median rises.
+            - --> "private" caches are not fully protected from a neighbor on another core.
+    - tldr:
+        - when the size of the buffer is too big for L3 --> the CPU needs to grab data from RAM most of the time anyway --> then the power-saving stuff will matter more because if the "above L3" stuff stays working hard --> taking data from RAM would be faster.
+            - --> choosing the size of probe for contention monitoring must be careful.
+        - the contention monitor can be fooled by power saving --> the contention monitor needs to detect power state as well.
