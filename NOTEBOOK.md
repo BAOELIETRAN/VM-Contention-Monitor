@@ -290,7 +290,7 @@ Phase 2:
     - e.g.
         - in this code snippet:
             ```
-                private static int[] s_counter = new int[1024];
+                private static int[] s_counter = new int[1 024];
                 private void UpdateCounter(int position)
                 {
                     for (int j = 0; j < 100000000; j++)
@@ -358,8 +358,8 @@ Phase 2:
 - struct also has template instantiation -- compiler will create a real struct that matches with the type T the users define.
 - if the buffer size is big, then data will be split between caches and RAM.
     - --> to measure wait time of CPU for an element --> need to measure time of running a lot of moves and average them.
-- const pointer = const T* ptr --> can not modify pointed value.
-- pointer to const = T* const ptr --> can not point to any other thing.
+- const pointer = const T* ptr --> can not point to any other thing.
+- pointer to const = T* const ptr --> can not modify pointed value.
 - the plot needs to show where the latency jumps --> need to add more sizes.
 - $ in bash = tell the shell to evaluate the expression or replace a variable with its resulting value
 - analysis of cache_phase.png:
@@ -467,7 +467,6 @@ Phase 2:
                 - if CPU requests a data from RAM:
                     - that data has address X (virtual).
                     - convert it into actual physical address.
-                    - then it 
                     - then it would split the address into 2:
                         - upper bits (tag) -- which 64-byte chunk on RAM containing this data?
                         - lower bits (offset) -- which byte inside that 64-byte chunk that the CPU needs?
