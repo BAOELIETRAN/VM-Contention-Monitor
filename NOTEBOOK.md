@@ -672,3 +672,44 @@ Phase 2:
         - when the size of the buffer is too big for L3 --> the CPU needs to grab data from RAM most of the time anyway --> then the power-saving stuff will matter more because if the "above L3" stuff stays working hard --> taking data from RAM would be faster.
             - --> choosing the size of probe for contention monitoring must be careful.
         - the contention monitor can be fooled by power saving --> the contention monitor needs to detect power state as well.
+
+Phase 3:
+- STREAM benchmark triad:
+    - STREAM = a program that test how fast data "streams" back and forth between the computer's RAM and CPU.
+    - benchmark = a speed test to compare how fast different computers perform the exact same task.
+    - triad = 3 large lists of numbers.
+    - tldr of what the term is:
+        - STREAM benchmark triad is a speed test that measure how quickly a CPU can pull numbers from 2 lists in RAM, do a quick calculation on them, and save answers into a third list.
+        - the list's size is millions --> CPU needs to constantly read from and write to RAM.
+- memory-level parallelism (MLP):
+    - the ability of a processor to handle multiple memory operations at the same time.
+    - rather than waiting for 1 slow trip to RAM, CPU overlaps several requests to RAM (cache misses) in flight so their wait times overlap rather than stack up.
+    - the number of concurrent memory operations is large but limited.
+        - number of concurrent memory operations of a memory type (L1, L2, L3, RAM)  = time to fetch a cache line in that memory (latency) * number of cache lines can be fetched from that memory per second (bandwidth)
+    - we don't always get to the max possible level of memory parallelism, but for most applications, a dozen concurrent requests are more than enough.
+- Intel Memory Latency Checker:
+    - a tool to measure memory latencies and bandwidth + how they change with increasing load on the system.
+    - it is hard nowadays to measure the memory latencies for intel chips as they have h/w prefetcher --> Intel MLC will disable those to measure the latencies and will re-enable them when done measuring.
+- motherboard has 2 channels, while it has 4 DIMM slots:
+    - a DRAM channel = a highway that connects a Memory Controller on CPU directly to one or two specific RAM slots.
+    - for RAM, number of memory operations can happen at a time is limited by the number of channels.
+    - if we have 2 channels, then at the same time, only 2 cache lines can be transmitted on the physical wires, but the transmission is extremely fast.
+    - one cpu core can not use all of those 2 channels' capacity, but a few busy cores can --> their requests start queueing.
+        - --> each program then has less bandwidth and wait longer for memory --> bandwidth contention.
+        - --> need a bandwidth probe to see how much bandwidth we can still get --> if the bandwidth drops while the work we are running does not change --> somebody else is using the bandwidth.
+- phase 2 focuses on the latency, now phase 3 focuses on bandwidth:
+    - phase 2: noisy neighbor will increase the avg_ns_load_time of cache probe.
+    - phase 3: noisy neighbor will let cache probe load less data at a time from memory (as each memory only has a fixed number of memory operations at a time).
+- stream.cpp:
+    - use to measure the total bandwidth (GB/s) that this machine has.
+    - measure bandwidth of each core can have and how it is changed when more cores are added.
+    - todo:
+        - measure the total bandwidth of all threads.
+        - if the total does not change after a number of threads --> that is the bandwidth that this machine offers.
+        - if we want to see how the avg bandwidth of each thread changes, we can take total bandwidth at each point / number of threads at that point.
+        - each thread needs to have an equal amount of array portion as we will time the program until the last thread finishes. 
+            - --> if any thread has bigger portion --> other threads will sit idle to wait for it --> wrong division by time at the end.
+        - repeat each kernel 10 times to skip the warmup + report best and median.
+        - kernels: copy, scale, add, triad.
+        - use openMP.
+- a core can not use all the bandwidth of modern memory, even if there is only 1 core running -- each core has a physical limit.
