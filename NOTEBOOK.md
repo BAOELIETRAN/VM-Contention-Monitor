@@ -704,8 +704,7 @@ Phase 3:
     - use to measure the total bandwidth (GB/s) that this machine has.
     - measure bandwidth of each core can have and how it is changed when more cores are added.
     - todo:
-        - measure the total bandwidth of all threads.
-        - if the total does not change after a number of threads --> that is the bandwidth that this machine offers.
+        - time the work of parallel region and take the total number of bytes accessed and divide by that --> GB/s.
         - if we want to see how the avg bandwidth of each thread changes, we can take total bandwidth at each point / number of threads at that point.
         - each thread needs to have an equal amount of array portion as we will time the program until the last thread finishes. 
             - --> if any thread has bigger portion --> other threads will sit idle to wait for it --> wrong division by time at the end.
@@ -713,3 +712,23 @@ Phase 3:
         - kernels: copy, scale, add, triad.
         - use openMP.
 - a core can not use all the bandwidth of modern memory, even if there is only 1 core running -- each core has a physical limit.
+- NUMA:
+    - one machine, several nodes, with each node has its own cores and its own portion of RAM (can assume 1 node = 1 core = 1 thread).
+    - any core can access to the whole RAM, but accessing to its own RAM portion is faster than accessing other portions.
+- first touch:
+    - a page lands in RAM portion of whichever thread writes it first (allocating it does not decide it).
+- --> fill the arrays in parallel, with each thread writing the same chunk it will use later --> each thread's data will sit on its own RAM portion.
+- to solve first touch problem, we need to use default initialization, not zero or value initialization.
+    - --> for std::vector, use std::make_unique_for_overwrite.
+- omp_get_max_threads() = return the upper bound of how many threads OpenMP can use in the next parallel regions. (it will read OMP_NUM_THREADS)
+- omp_get_num_threads() = return the number of threads that are currently executing the parallel region.
+- cores are the ones to compete for bandwidth.
+- memory request can only happen when it runs on a core.
+    - --> to simulate concurrent memory request, pin 1 logical thread to 1 core.
+- since one thread will not use up all the memory bandwidth, all threads can also not be able to use up all the memory bandwidth.
+    - --> stream.cpp will only give a rough result of total bandwidth of the system.
+    - but on a server with tons of cores, they can use up all bandwidth --> stream.cpp can give a correct result.
+- analyze stream.png:
+    - bandwidth of 1 core ~ 20 GB/s ~ 20% of real max (MLC ~ 100 GB/s) or ~15% of theoretical.
+    - --> one core can mostly not consume all the bandwidth --> if we want to make the probe having less bandwidth to use, then the bandwidth aggressor needs to use multiple cores.
+    - the total bandwidth saturates around 7 cores at ~ 65 GB/s. (MLC: 94 - 102 while theoretical: 136.5) 

@@ -1,0 +1,21 @@
+date: 2026-12-07T00:10:20-05:00
+tuned=yes no_turbo=1
+uncore min/max (kHz): 4600000/4600000
+power profile: performance
+cpu order: 0 1 2 3 4 5 6 7 (0-3 P-cores, 4-7 LP E-cores)
+== threads=1 places={0} ==
+Number of threads: 1
+== threads=2 places={0},{1} ==
+Number of threads: 2
+== threads=3 places={0},{1},{2} ==
+Number of threads: 3
+== threads=4 places={0},{1},{2},{3} ==
+Number of threads: 4
+== threads=5 places={0},{1},{2},{3},{4} ==
+Number of threads: 5
+== threads=6 places={0},{1},{2},{3},{4},{5} ==
+Number of threads: 6
+== threads=7 places={0},{1},{2},{3},{4},{5},{6} ==
+Number of threads: 7
+== threads=8 places={0},{1},{2},{3},{4},{5},{6},{7} ==
+Number of threads: 8
