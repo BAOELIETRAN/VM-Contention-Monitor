@@ -690,13 +690,12 @@ Phase 3:
 - Intel Memory Latency Checker:
     - a tool to measure memory latencies and bandwidth + how they change with increasing load on the system.
     - it is hard nowadays to measure the memory latencies for intel chips as they have h/w prefetcher --> Intel MLC will disable those to measure the latencies and will re-enable them when done measuring.
-- motherboard has 2 channels, while it has 4 DIMM slots:
-    - a DRAM channel = a highway that connects a Memory Controller on CPU directly to one or two specific RAM slots.
-    - for RAM, number of memory operations can happen at a time is limited by the number of channels.
-    - if we have 2 channels, then at the same time, only 2 cache lines can be transmitted on the physical wires, but the transmission is extremely fast.
-    - one cpu core can not use all of those 2 channels' capacity, but a few busy cores can --> their requests start queueing.
-        - --> each program then has less bandwidth and wait longer for memory --> bandwidth contention.
-        - --> need a bandwidth probe to see how much bandwidth we can still get --> if the bandwidth drops while the work we are running does not change --> somebody else is using the bandwidth.
+- RAM channel:
+    - ![alt text](image/ram_channel.png)
+    - is a highway connecting memory controller from CPU to RAM.
+    - each channel can read X bit per beat from RAM --> dual channels can read 2*X bits from RAM.
+        - --> a channel is used to define how much data can be read/write from/to RAM per transfer.
+    - each channel works independently.
 - phase 2 focuses on the latency, now phase 3 focuses on bandwidth:
     - phase 2: noisy neighbor will increase the avg_ns_load_time of cache probe.
     - phase 3: noisy neighbor will let cache probe load less data at a time from memory (as each memory only has a fixed number of memory operations at a time).
@@ -726,9 +725,49 @@ Phase 3:
 - memory request can only happen when it runs on a core.
     - --> to simulate concurrent memory request, pin 1 logical thread to 1 core.
 - since one thread will not use up all the memory bandwidth, all threads can also not be able to use up all the memory bandwidth.
-    - --> stream.cpp will only give a rough result of total bandwidth of the system.
+    - --> stream.cpp may only give a rough result of total bandwidth of the system.
     - but on a server with tons of cores, they can use up all bandwidth --> stream.cpp can give a correct result.
 - analyze stream.png:
     - bandwidth of 1 core ~ 20 GB/s ~ 20% of real max (MLC ~ 100 GB/s) or ~15% of theoretical.
     - --> one core can mostly not consume all the bandwidth --> if we want to make the probe having less bandwidth to use, then the bandwidth aggressor needs to use multiple cores.
     - the total bandwidth saturates around 7 cores at ~ 65 GB/s. (MLC: 94 - 102 while theoretical: 136.5) 
+    - why per-thread bandwidth falls:
+        - all cores share the same channels.
+        - more cores --> more requests arriving at RAM once --> requests start to queue.
+            - bandwidth = # of data can be moved per unit of time.
+            - --> requests start to queue --> for a unit of time, for each core, less requests can be handled --> reduced per-thread(core) bandwidth.
+    - why total bandwidth still increases:
+        - total bandwidth = number of cores * per-core bandwidth.
+        - each core can not use all the available bandwidth --> when more cores are added, they still have bandwidth to use --> total bandwidth increases.
+- measure memory bandwidth short burst non-temporal stores:
+    - measure how much bandwidth one core gets in a ~1ms burst.
+        - if the number drops --> a neighbour is taking bandwidth.
+    - non-temporal stores: 
+        - tells the CPU that this data will not be used soon.
+        - --> CPU accumulates writes into WCB and pushes 64-byte writes directly to RAM.
+    - short burst:
+        - the daemon calls the probe every ~100ms, and each call streams for ~1ms.
+        - why short burst but not continuous:
+            - probe is a sensor, not workload.
+            - --> it will run all the time inside the VM, next to real programs, so it has to be cheap and quiet.
+    - purpose:
+        - measure bandwidth of a core every time --> decrease --> likely a neighbor contending for bandwidth.
+        - every core spreads its traffic across all channels.
+        - memory controller and channels are shared by every cores --> congestion happens to every cores that use memory.
+        - --> we will run one probe on one fixed core as a core is enough to see the congestion.
+        - normal laptop has 1 memory controller.
+    - tldr:
+        - all cores share one memory controller and all its channels, so the more cores stream at once, the less each gets. The probe is a short, cheap sensor that measures one core's share; it doesn't compete as a workload.
+- normal store vs non-temporal store:
+    - normal store:
+        - e.g. arr[i] = 1.
+        - 1 read operation: bring the whole cache line from RAM to cache.
+        - modify the data on cache (arr[i] = 1) --> the cache line now is dirty.
+        - 1 write operation: write back the whole line to RAM later.
+        - --> cost 1 read op + 1 write op.
+    - non-temporal store:
+        - CPU will put the write data into WCB, and when a 64-byte block in WCB is filled, WCB will flush it to RAM.
+    - address of element(s) CPU wants to modify is not a problem, as we need to use TLB or page table to know the address of the element(s) beforehand.
+- bw_probe:
+    - write a stream of data to WCB --> no read ops + not using cache --> does not need random order to prevent prefetcher.
+    - when the bandwidth is contended --> some write requests are queued --> lower GB/s (bandwidth).
