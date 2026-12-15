@@ -18,6 +18,9 @@ project(VM_MONITOR LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# write build/compile_commands.json --> VS Code IntelliSense uses the same include paths as the real build
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 find_package(OpenMP REQUIRED)
 
 add_executable(branch bench/branch.cpp)
@@ -27,14 +30,19 @@ add_executable(probe_stability bench/probe_stability.cpp)
 add_executable(thrasher bench/thrasher.cpp)
 add_executable(stream bench/stream.cpp)
 
-add_library(cache_probe daemon/cache_probe.cpp)
-add_library(bw_probe daemon/bw_probe.cpp)
-target_include_directories(cache_probe PUBLIC daemon)
-target_include_directories(bw_probe PUBLIC daemon)
+add_library(cache_probe daemon/cache_probe/cache_probe.cpp)
+add_library(bw_probe daemon/bw_probe/bw_probe.cpp)
+add_library(utils daemon/utils/utils.cpp)
+target_include_directories(utils PUBLIC daemon/utils)
+target_include_directories(cache_probe PUBLIC daemon/cache_probe)
+target_include_directories(bw_probe PUBLIC daemon/bw_probe)
+target_link_libraries(cache_probe PUBLIC utils)
+target_link_libraries(bw_probe PUBLIC utils)
 
 target_compile_options(branch PRIVATE -O2 -Wall -Wextra)
 target_compile_options(chase PRIVATE -O2 -Wall -Wextra)
 target_compile_options(l1_assoc PRIVATE -O2 -Wall -Wextra)
+target_compile_options(utils PRIVATE -O2 -Wall -Wextra)
 target_compile_options(cache_probe PRIVATE -O2 -Wall -Wextra)
 target_compile_options(bw_probe PRIVATE -O2 -Wall -Wextra)
 target_compile_options(probe_stability PRIVATE -O2 -Wall -Wextra)

@@ -769,5 +769,37 @@ Phase 3:
         - CPU will put the write data into WCB, and when a 64-byte block in WCB is filled, WCB will flush it to RAM.
     - address of element(s) CPU wants to modify is not a problem, as we need to use TLB or page table to know the address of the element(s) beforehand.
 - bw_probe:
-    - write a stream of data to WCB --> no read ops + not using cache --> does not need random order to prevent prefetcher.
+    - NT write a stream of data to WCB --> no read ops + not using cache --> does not need random order to prevent prefetcher.
     - when the bandwidth is contended --> some write requests are queued --> lower GB/s (bandwidth).
+    - not using cache --> no need to worry about prefetcher --> no need to use linked list for buffer.
+    - in front of the RAM, there is a 8MB memory-side cache.
+        - --> it sits between WCB and RAM.
+        - so the writes from WCB may come to the memory-side cache, not coming straight to the RAM.
+        - --> if the buffer size is way bigger than the cache's size --> most writes will end up in RAM.
+- RAM and cache exchange data in whole lines --> 64-byte data transfer.
+- WCB also sends data to RAM in 64-byte blocks.
+- NT writes:
+    - CPU has different registers, and each has differen size and usage.
+        Registers	    Size	Used for	                    C++ type
+        rax, rbx, ...	8 B	    normal integers and pointers	int, std::size_t, node*
+        xmm0–xmm15	    16 B	SIMD, also float/double	        __m128i
+        ymm0–ymm15	    32 B	bigger SIMD (AVX)	            __m256i
+        zmm0–zmm31	    64 B	biggest SIMD (AVX-512)	        __m512i
+    - CPU has an instruction that is used to write data to WCB, which is movntdq.
+    - to use that instruction, we need to use a function: _mm_stream_si128(...), which is an intrinsic.
+        - intrinsic:
+            - a function provided by the compiler rather than an external library.
+            - map 1-to-1 to a specific hardware assembly instruction.
+            - --> _mm_stream_si128() is a wrapper for movntdq instruction.
+    - _mm_stream_si128(where, what): 
+        - take these 16 bytes and deliver them to this address, without passing through the cache.
+        - this function is the one that takes the most data and write them that can work on every x86-64 CPU without extra flags.
+    - a struct is like a big box, with smaller boxes inside, with each smaller box represents 1 field, and each box has an address.
+        - --> we can access each field using address.
+    - our struct in bw_probe is 64 bytes in size, but its only field is 8 bytes, and that only box stands at the beginning of the struct.
+        - --> we can modify that field using address.
+    - const __m128i value = _mm_set1_epi32(1):
+        - make a 16-byte SIMD vector containing 4 copies of integer 1, which is 32 bits.
+        - SIMD vector lives in the xmm CPU register.
+    - __m128i* slot = reinterpret_cast<__m128i*>(&buffer[i]):
+        - re-cast the address of the object inside buffer.

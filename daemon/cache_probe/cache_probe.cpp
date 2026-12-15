@@ -3,17 +3,6 @@
 // tsc helpers private to this file
 // un-named namespace --> stuff inside is internal linkage
 namespace{
-    std::uint64_t tsc_start_helper(){
-        _mm_lfence();
-        std::uint64_t ticks = __rdtsc();
-        _mm_lfence();
-        return ticks;
-    }
-    std::uint64_t tsc_end_helper(unsigned int* aux){
-        std::uint64_t ticks = __rdtscp(aux);
-        _mm_lfence();
-        return ticks;
-    }
     // calib test length -- min # of nodes to test
     constexpr std::size_t g_min_calib_loads = 100000;
     // max # of nodes to test
@@ -22,6 +11,65 @@ namespace{
     constexpr std::size_t g_target_ns_per_call = 1000000;
     constexpr std::size_t g_min_loads_per_call = 1000;
     constexpr std::size_t g_max_loads_per_call = 2000000;
+}
+
+std::size_t cache_probe::rec_buffer_size(){
+    fs::path folder_path{"/sys/devices/system/cpu/cpu0/cache/"};
+    std::size_t l3_cache_size{};
+    bool index_founded{};
+    bool size_founded{};
+    for (const auto& sub_folder : fs::directory_iterator(folder_path)){
+        if (index_founded && size_founded) break;
+        if (sub_folder.is_directory()){
+            std::string sub_folder_name{sub_folder.path().filename().string()};
+            if (sub_folder_name.starts_with("index")){
+                // open "level" directly by path (directory listing order is unspecified)
+                fs::path level_path{sub_folder.path() / "level"};
+                std::ifstream level_stream{level_path};
+                // no readable "level" --> not the folder we want, try the next one
+                if (!level_stream.is_open()) continue;
+                std::string level_line{};
+                std::getline(level_stream, level_line);
+                if (level_line != "3") continue;
+                index_founded = true;
+                // this is the L3 folder: its "size" must be readable
+                fs::path size_path{sub_folder.path() / "size"};
+                std::ifstream file_stream{size_path};
+                if (!file_stream.is_open()){
+                    throw std::runtime_error(std::format("Can not open file {}", size_path.string()));
+                }
+                std::string line{};
+                std::getline(file_stream, line);
+                std::size_t index = 0;
+                std::string num_string{};
+                std::string suffix{};
+                while (index < line.length()){
+                    if (std::isdigit(static_cast<unsigned char>(line[index]))){
+                        num_string.push_back(line[index]);
+                        index ++;
+                    }
+                    else break;
+                }
+                while (index < line.length()){
+                    suffix.push_back(line[index]);
+                    index ++;
+                }
+                if (num_string.empty() || (!suffix.empty() && suffix != "M" && suffix != "K")){
+                    throw std::runtime_error("Invalid cache size");
+                }
+                std::size_t multiply{};
+                if (suffix == "K") multiply = 1024;
+                else if (suffix == "M") multiply = 1024 * 1024;
+                else if (suffix.empty()) multiply = 1;
+                l3_cache_size = static_cast<std::size_t>(std::stoull(num_string) * multiply);
+                size_founded = true;
+            }
+        }
+    }
+    if (!index_founded || !size_founded){
+        throw std::runtime_error("Can not determine L3 cache size");
+    }
+    return l3_cache_size / 3;
 }
 
 std::size_t cache_probe::count_steps_in_chain() const{
@@ -102,65 +150,6 @@ cache_probe::cache_probe(std::size_t buffer_size){
     double rounded_loads = std::round(raw_loads / 1000.0) * 1000.0;
     std::size_t loads = static_cast<std::size_t>(rounded_loads);
     m_loads_per_call = std::clamp(loads, g_min_loads_per_call, g_max_loads_per_call);
-}
-
-std::size_t cache_probe::rec_buffer_size(){
-    fs::path folder_path{"/sys/devices/system/cpu/cpu0/cache/"};
-    std::size_t l3_cache_size{};
-    bool index_founded{};
-    bool size_founded{};
-    for (const auto& sub_folder : fs::directory_iterator(folder_path)){
-        if (index_founded && size_founded) break;
-        if (sub_folder.is_directory()){
-            std::string sub_folder_name{sub_folder.path().filename().string()};
-            if (sub_folder_name.starts_with("index")){
-                // open "level" directly by path (directory listing order is unspecified)
-                fs::path level_path{sub_folder.path() / "level"};
-                std::ifstream level_stream{level_path};
-                // no readable "level" --> not the folder we want, try the next one
-                if (!level_stream.is_open()) continue;
-                std::string level_line{};
-                std::getline(level_stream, level_line);
-                if (level_line != "3") continue;
-                index_founded = true;
-                // this is the L3 folder: its "size" must be readable
-                fs::path size_path{sub_folder.path() / "size"};
-                std::ifstream file_stream{size_path};
-                if (!file_stream.is_open()){
-                    throw std::runtime_error(std::format("Can not open file {}", size_path.string()));
-                }
-                std::string line{};
-                std::getline(file_stream, line);
-                std::size_t index = 0;
-                std::string num_string{};
-                std::string suffix{};
-                while (index < line.length()){
-                    if (std::isdigit(static_cast<unsigned char>(line[index]))){
-                        num_string.push_back(line[index]);
-                        index ++;
-                    }
-                    else break;
-                }
-                while (index < line.length()){
-                    suffix.push_back(line[index]);
-                    index ++;
-                }
-                if (num_string.empty() || (!suffix.empty() && suffix != "M" && suffix != "K")){
-                    throw std::runtime_error("Invalid cache size");
-                }
-                std::size_t multiply{};
-                if (suffix == "K") multiply = 1024;
-                else if (suffix == "M") multiply = 1024 * 1024;
-                else if (suffix.empty()) multiply = 1;
-                l3_cache_size = static_cast<std::size_t>(std::stoull(num_string) * multiply);
-                size_founded = true;
-            }
-        }
-    }
-    if (!index_founded || !size_founded){
-        throw std::runtime_error("Can not determine L3 cache size");
-    }
-    return l3_cache_size / 3;
 }
 
 double cache_probe::measure_load(){
