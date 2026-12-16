@@ -757,7 +757,7 @@ Phase 3:
         - --> we will run one probe on one fixed core as a core is enough to see the congestion.
         - normal laptop has 1 memory controller.
     - tldr:
-        - all cores share one memory controller and all its channels, so the more cores stream at once, the less each gets. The probe is a short, cheap sensor that measures one core's share; it doesn't compete as a workload.
+        - all cores share one memory controller and all its channels, so the more cores stream at once, the less each gets (as requests are queued). The probe is a short, cheap sensor that measures one core's share; it doesn't compete as a workload.
 - normal store vs non-temporal store:
     - normal store:
         - e.g. arr[i] = 1.
@@ -836,3 +836,4 @@ Phase 3:
         - then we will run the official run again + time it.
         - --> put the warmup for 2ms inside measure_bandwidth before the actual burst_helper().
     - after adding the warmup before each actual run, the results become really stable between calls now.
+    - --> the probe run stably throughout all the conditions.
