@@ -778,6 +778,18 @@ Phase 3:
         - --> if the buffer size is way bigger than the cache's size --> most writes will end up in RAM.
 - RAM and cache exchange data in whole lines --> 64-byte data transfer.
 - WCB also sends data to RAM in 64-byte blocks.
+- each core has its own WCBs:
+    ┌───────────────────────── CPU ─────────────────────────┐
+    │ Core 0: registers, L1, L2, WCBs ─┐                    │
+    │ Core 1: registers, L1, L2, WCBs ─┼─→ memory           │   
+    │ Core 2: registers, L1, L2, WCBs ─┤   controller ══════╪══ memory channels (shared) ══→ RAM
+    │ Core 3: registers, L1, L2, WCBs ─┘   (queue)          │
+    └───────────────────────────────────────────────────────┘
+    - go straight to RAM = skip the caches.
+    - NT or with caches -- still need to go through memory controller.
+    - memory controller = translator and traffic manager between the cores and the RAM chips.
+    - --> memory controller queuing the requests from caches and/or WCBs --> if too many requests --> they are queued --> each core got less bandwidth.
+    - this bw_probe is just a sensor for one symptom, it can not guarantee there is a noisy neighbor taking resources as bandwidth can be reduced due to a variety of reasons.
 - NT writes:
     - CPU has different registers, and each has differen size and usage.
         Registers	    Size	Used for	                    C++ type
@@ -803,3 +815,24 @@ Phase 3:
         - SIMD vector lives in the xmm CPU register.
     - __m128i* slot = reinterpret_cast<__m128i*>(&buffer[i]):
         - re-cast the address of the object inside buffer.
+    - _mm_sfence():
+        - an intrinsic mapped to SFENCE instruction:
+            - normal (cache) stores: ensure all store instructions before _mm_sfence() visible to other cores before any store after it. 
+            - NT stores: ensure all the NT store instructions before _mm_sfence() are pushed out of the core's WCBs.
+        - only work with store instructions.
+- probe_stability.cpp:
+    - check whether the probe is stable or not.
+    - it runs the probe 100 times on a quiet machine.
+    - if the result from the probe changes each time --> the probe is not stable --> the probe can not be trusted.
+- analyze bw_probe_stability.png:
+    - we can see that in the most stable case, tuned (in which the we turn off any features we know that can cause the cores to run unstably, and also make the shared parts between cores run at maximum performance), the result of gap=none (running with no 100ms break) is fairly stable --> the probe returns correct result --> the probe is trustworthy.
+    - but in case where we need to wait for 100ms between calls, the results jump wildly between calls:
+        - after testing, we found out that the memory will stay active for ~5ms after the probe done running, but we will wait for 100ms --> that means next time the probe will still run with few bandwidth.
+        - but we can see in the graph that the bandwidth got big sometimes --> it can be due to program(s) that keep the memory active at that time.
+        - but whatever the reason is, we now know that the unstability actually comes from the unpredictability of the memory's speed.
+    - solution for unstability:
+        - after the official run, we wait for 98ms.
+        - then we will run a warmup run for 2ms.
+        - then we will run the official run again + time it.
+        - --> put the warmup for 2ms inside measure_bandwidth before the actual burst_helper().
+    - after adding the warmup before each actual run, the results become really stable between calls now.

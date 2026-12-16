@@ -29,6 +29,7 @@ add_executable(l1_assoc bench/l1_assoc.cpp)
 add_executable(probe_stability bench/probe_stability.cpp)
 add_executable(thrasher bench/thrasher.cpp)
 add_executable(stream bench/stream.cpp)
+add_executable(bw_probe_stability bench/bw_probe_stability.cpp)
 
 add_library(cache_probe daemon/cache_probe/cache_probe.cpp)
 add_library(bw_probe daemon/bw_probe/bw_probe.cpp)
@@ -48,7 +49,9 @@ target_compile_options(bw_probe PRIVATE -O2 -Wall -Wextra)
 target_compile_options(probe_stability PRIVATE -O2 -Wall -Wextra)
 target_compile_options(thrasher PRIVATE -O2 -Wall -Wextra)
 target_compile_options(stream PRIVATE -O2 -Wall -Wextra)
+target_compile_options(bw_probe_stability PRIVATE -O2 -Wall -Wextra)
 target_link_libraries(probe_stability PRIVATE cache_probe)
+target_link_libraries(bw_probe_stability PRIVATE bw_probe)
 target_link_libraries(stream PRIVATE OpenMP::OpenMP_CXX)
 
 # run the CMake file:

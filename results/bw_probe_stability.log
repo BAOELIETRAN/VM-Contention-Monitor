@@ -1,0 +1,40 @@
+date: 2026-12-15T21:23:10-05:00 probe_cpu=2
+== setting=default ==
+governor=powersave no_turbo=0
+uncore min/max (kHz): 400000/4600000
+power profile: performance
+-- gap=none
+TSC freq (GHz): 3.30239
+Bytes per call: 18176000
+-- gap=busy
+TSC freq (GHz): 3.30239
+Bytes per call: 21696000
+-- gap=sleep
+TSC freq (GHz): 3.30239
+Bytes per call: 21632000
+== setting=uncore ==
+governor=powersave no_turbo=0
+uncore min/max (kHz): 4600000/4600000
+power profile: performance
+-- gap=none
+TSC freq (GHz): 3.30239
+Bytes per call: 19968000
+-- gap=busy
+TSC freq (GHz): 3.30239
+Bytes per call: 21696000
+-- gap=sleep
+TSC freq (GHz): 3.30239
+Bytes per call: 19776000
+== setting=tuned ==
+governor=performance no_turbo=1
+uncore min/max (kHz): 4600000/4600000
+power profile: performance
+-- gap=none
+TSC freq (GHz): 3.30239
+Bytes per call: 11136000
+-- gap=busy
+TSC freq (GHz): 3.30239
+Bytes per call: 11136000
+-- gap=sleep
+TSC freq (GHz): 3.30239
+Bytes per call: 11136000
