@@ -837,3 +837,58 @@ Phase 3:
         - --> put the warmup for 2ms inside measure_bandwidth before the actual burst_helper().
     - after adding the warmup before each actual run, the results become really stable between calls now.
     - --> the probe run stably throughout all the conditions.
+- Virtual memory, TLB, and huge pages.
+    - memory paging (p1):
+        - virtual memory gives each process an impression that it fully controls a contiguous region of memory -- in reality that virtual address space is mapped to multiple smaller blocks of physical memory called pages.
+        - pages can be both in RAM or disk.
+        - page's size is typically 4KB, but it can be varied.
+        ![alt text](image/virtual_memory.png)
+        - page table:
+            - a data structure stored in RAM.
+            - each process has a page table.
+            - process works with virtual memory address, then memory system translate that virtual address to physical address on RAM by searching up TLB or that process's page table.
+        - TLB (translation lookaside buffer) = a special hardware cache storing recent address translation.
+    - memory paging (p2):
+        - analyze the snippet:
+            ```
+                const int N = (1 << 13);   // 8,192 loop iterations
+                int a[D * N];
+                for (int i = 0; i < D * N; i += D)
+                    a[i] += 1;
+            ```
+            - no matter what how big D is, the number of iterations (N) stays the same.
+            - size of an int is 4 bytes, and size of a cache line is 64 bytes.
+                --> a cache line can store 16 ints.
+            - if a stride (D) >= 16 --> we access ints that are at least 16 ints away --> they are in different cache lines.
+            - the number of iterations is N, and for each iteraion, we pull one cache line.
+                --> the total memory we pull to cache = 64 * N = 64 * 2^13 = 2^19 --> fit to L2 cache.
+            - if the benchmark code above runs repeatedly:
+                - when D is huge --> we need to access a lot more different pages.
+                - the size of TLB is limited.
+                --> if the TLB can hold 8 MB of pages, but we need to access 16 MB of pages repeatedly
+                --> a lot TLB misses.
+                --> reduce performance.
+            - if the benchmark code above runs once:
+                - when D is small --> we access more ints in a page.
+                    --> first access will trigger TLB miss.
+                    --> the rest of the accesses to that page will have better performance.
+                - when D is big --> we access ints across different pages.
+                    --> almost 1 access = 1 TLB miss.
+                    --> bad performance.
+        - changing page size:
+            - we can increase the page size to reduce the pressure on the TLB capacity.
+            - it does help increase the performance:
+            ![alt text](image/big_page_size.png)
+            --> use bigger page size is good when we have any sort of sparse reads.
+        - THP (Transparent Huge Pages) = Linux automatically giving you 2 MB pages behind the scenes instead of 4 KB pages.
+        - madvise (the OS mode) = "Opt-in only"—no huge pages unless your code asks.
+        - MADV_HUGEPAGE (the code flag) = Your C++ code actually asking for huge pages on one specific array or buffer.
+    - the only thing that bigger page size can help reduce: time spending on address translation.
+        - bigger page size does not make cache, RAM, or bandwidth faster.
+        --> super helpful when the program touches many different pages.
+        --> if the time on access pages is dominated by other time (e.g. time waiting for RAM) --> bigger page size is not that helpful.
+        --> huge page is helpful when TLB misses are big part of the time.
+    - for this step, we want to measure avg latency with each array size with 4KB and 2MB page sizes to see does bigger page size helps.
+    - prefetcher can only fetch data from pages that already have translation in TLB.
+        --> so when almost every cache line access is on a new page, the prefetcher helps very little.
+        - every new access on a new page will need a new translation in TLB.
