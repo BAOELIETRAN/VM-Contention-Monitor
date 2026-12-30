@@ -892,3 +892,33 @@ Phase 3:
     - prefetcher can only fetch data from pages that already have translation in TLB.
         --> so when almost every cache line access is on a new page, the prefetcher helps very little.
         - every new access on a new page will need a new translation in TLB.
+    - for this task, our goal is to measure the effect of big page size as well as how does each page size affects the avg element access latency.
+        - we need to check huge pages are available in linux config.
+            - cat /sys/kernel/mm/transparent_hugepage/enabled
+            - always or madvise is ok.
+        - then, we need to create a buffer with different page size (4KB vs 2MB).
+            - in case of 2MB, we will require the OS to back our buffer with 2MB pages --> need to reserve pages in the OS first.
+            - then we use mmap to allocate memory for our program:
+                - both program needs plain and private (not shared with any other program) memory.
+                - to make the buffer backed by 2MB paif we use madvise, then we still have a chance to receive 2MB, so if we use never, then our buffer will be backed by 4kb only? if thats the case, then we will ges only, use flag "MAP_HUGETLB".
+                - to make the buffer backed by 4KB pages only, use madvise(..., MADV_NOHUGEPAGE) --> forcing the buffer to use 4KB pages.
+        - cat /proc/self/smaps_rollup -- check how much of the current program's memory is stored in 2MB pages.
+            - AnonHugePages: 
+                - how much of the program's memory is automatic 2MB pages.
+                - we get that when we use madvise(MADV_HUGEPAGE) or the system setting is "always".
+            - Private_Hugetlb:
+                - how much of the program's memory is reserved 2MB pages.
+                - we get that when asking mmap(... MAP_HUGETLB).
+            Mode	Change in AnonHugePages	                            Change in Private_Hugetlb
+            small	0 (MADV_NOHUGEPAGE forbids them)	                            0
+            huge	0 (MAP_HUGETLB doesn't use the automatic system)	        ≈ buffer size
+        - we also need TLB counters:
+            - walk_completed = how often the CPU had to walk the page table.
+            - walk_active = how long those walks took, in cycles.
+        - each core of a CPU has multiple TLBs:
+            TLB	                    Holds	                Slots
+            L1 dTLB, part A	    4 KB pages only	            128
+            L1 dTLB, part B	    2 MB pages only	            32
+            L2 STLB	            4 KB or 2 MB pages	        ~1024-2048
+            --> if we find a 2MB-page translation, CPU will check L1 dTLB part B first, then L2 STLB, then if still can not find the translation, then it will find it in the page table.
+        - P cores and E cores have different TLBs.
