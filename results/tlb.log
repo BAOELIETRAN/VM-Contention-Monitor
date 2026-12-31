@@ -1,0 +1,699 @@
+date: 2026-12-31T12:41:45-05:00 probe_cpu=2
+THP setting: always [madvise] never
+reserved huge pages: 600
+governor=performance no_turbo=1
+power profile: performance
+-- tlb_stride small
+page check: 32768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 86212608
+page check: 294912 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 61112320
+page check: 557056 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30105600
+page check: 819200 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30580736
+page check: 1081344 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 27009024
+page check: 1343488 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 28606464
+page check: 1605632 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30064640
+page check: 1867776 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 28672000
+page check: 2129920 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29745152
+page check: 2392064 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30941184
+page check: 2654208 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30359552
+page check: 2916352 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 26419200
+page check: 3178496 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 25894912
+page check: 3440640 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30343168
+page check: 3702784 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30072832
+page check: 3964928 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29048832
+page check: 4227072 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29859840
+page check: 4489216 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30130176
+page check: 4751360 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29884416
+page check: 5013504 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 28893184
+page check: 5275648 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29335552
+page check: 5537792 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 28942336
+page check: 5799936 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30883840
+page check: 6062080 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 31612928
+page check: 6324224 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29761536
+page check: 6586368 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29540352
+page check: 6848512 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29302784
+page check: 7110656 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30654464
+page check: 7372800 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 28598272
+page check: 7634944 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30498816
+page check: 7897088 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 21274624
+page check: 8159232 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30031872
+page check: 8421376 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30367744
+page check: 8683520 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30474240
+page check: 8945664 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 19898368
+page check: 9207808 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30089216
+page check: 9469952 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 30064640
+page check: 9732096 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29360128
+page check: 9994240 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 28614656
+page check: 10256384 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 29179904
+page check: 10518528 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 28622848
+page check: 10780672 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 28393472
+page check: 11042816 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 27918336
+page check: 11304960 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 27516928
+page check: 11567104 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 25829376
+page check: 11829248 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 26378240
+page check: 12091392 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 24723456
+page check: 12353536 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 25452544
+page check: 12615680 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 24764416
+page check: 12877824 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 25288704
+page check: 13139968 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 23658496
+page check: 13402112 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 23257088
+page check: 13664256 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 23248896
+page check: 13926400 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 23248896
+page check: 14188544 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 23191552
+page check: 14450688 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 23371776
+page check: 14712832 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 22446080
+page check: 14974976 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 22183936
+page check: 15237120 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 21536768
+page check: 15499264 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 20791296
+page check: 15761408 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 20586496
+page check: 16023552 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 20488192
+page check: 16285696 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 19767296
+page check: 16547840 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 19726336
+page check: 16809984 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 19177472
+page check: 17072128 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 19161088
+page check: 17334272 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 18898944
+page check: 17596416 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 18595840
+page check: 17858560 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 18153472
+page check: 18120704 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 17940480
+page check: 18382848 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 17678336
+page check: 18644992 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 14721024
+page check: 18907136 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 17088512
+page check: 19169280 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 15630336
+page check: 19431424 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 16777216
+page check: 19693568 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 16474112
+page check: 19955712 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 16441344
+page check: 20217856 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 16244736
+page check: 20480000 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 16048128
+page check: 20742144 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 15966208
+page check: 21004288 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 15572992
+page check: 21266432 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 15581184
+page check: 21528576 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 15310848
+page check: 21790720 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 15163392
+page check: 22052864 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 15138816
+page check: 22315008 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 14843904
+page check: 22577152 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 14737408
+page check: 22839296 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 14630912
+page check: 23101440 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 14540800
+page check: 23363584 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 14262272
+page check: 23625728 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 14098432
+page check: 23887872 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 14090240
+page check: 24150016 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 13893632
+page check: 24412160 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 13705216
+page check: 24674304 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 13533184
+page check: 24936448 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 13524992
+page check: 25198592 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 13402112
+page check: 25460736 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 13189120
+page check: 25722880 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 13180928
+page check: 25985024 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 13033472
+page check: 26247168 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 12886016
+page check: 26509312 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 12804096
+page check: 26771456 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 12648448
+page check: 27033600 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 12582912
+page check: 27295744 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 12476416
+page check: 27557888 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 12263424
+page check: 27820032 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 12189696
+page check: 28082176 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 12124160
+page check: 28344320 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11984896
+page check: 28606464 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11870208
+page check: 28868608 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11837440
+page check: 29130752 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11681792
+page check: 29392896 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11657216
+page check: 29655040 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11542528
+page check: 29917184 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11436032
+page check: 30179328 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11362304
+page check: 30441472 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11223040
+page check: 30703616 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11165696
+page check: 30965760 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 11100160
+page check: 31227904 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 10993664
+page check: 31490048 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 10944512
+page check: 31752192 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 10838016
+page check: 32014336 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 10772480
+page check: 32276480 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 10665984
+page check: 32538624 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 10567680
+page check: 32800768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 10510336
+page check: 33062912 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 10436608
+page check: 33325056 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+check sum: 10354688
+-- tlb_chase small
+page check: 16384 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf8403a40
+page check: 32768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf8400640
+page check: 65536 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf840d340
+page check: 131072 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf84116c0
+page check: 262144 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf8430080
+page check: 524288 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf8472e40
+page check: 1048576 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf84ccbc0
+page check: 2097152 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf84c03c0
+page check: 4194304 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf8576840
+page check: 8388608 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf7f81a80
+page check: 16777216 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf798bec0
+page check: 33554432 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf7ddca80
+page check: 67108864 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf72a1180
+page check: 134217728 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf6848dc0
+page check: 268435456 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3be9a9ad00
+page check: 536870912 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3be1f91ac0
+page check: 1073741824 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+address of cur_node: 0x7b3bf318b800
+-- tlb_stride huge
+page check: 32768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+check sum: 85073920
+page check: 294912 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+check sum: 60514304
+page check: 557056 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+check sum: 30072832
+page check: 819200 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+check sum: 30187520
+page check: 1081344 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+check sum: 26419200
+page check: 1343488 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+check sum: 28934144
+page check: 1605632 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+check sum: 29532160
+page check: 1867776 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+check sum: 28729344
+page check: 2129920 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 4096 kB (expected 4096 kB)
+check sum: 29466624
+page check: 2392064 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 4096 kB (expected 4096 kB)
+check sum: 30523392
+page check: 2654208 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 4096 kB (expected 4096 kB)
+check sum: 29859840
+page check: 2916352 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 4096 kB (expected 4096 kB)
+check sum: 24018944
+page check: 3178496 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 4096 kB (expected 4096 kB)
+check sum: 25239552
+page check: 3440640 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 4096 kB (expected 4096 kB)
+check sum: 29286400
+page check: 3702784 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 4096 kB (expected 4096 kB)
+check sum: 29556736
+page check: 3964928 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 4096 kB (expected 4096 kB)
+check sum: 27639808
+page check: 4227072 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 6144 kB (expected 6144 kB)
+check sum: 29515776
+page check: 4489216 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 6144 kB (expected 6144 kB)
+check sum: 29696000
+page check: 4751360 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 6144 kB (expected 6144 kB)
+check sum: 29384704
+page check: 5013504 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 6144 kB (expected 6144 kB)
+check sum: 28925952
+page check: 5275648 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 6144 kB (expected 6144 kB)
+check sum: 28385280
+page check: 5537792 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 6144 kB (expected 6144 kB)
+check sum: 27557888
+page check: 5799936 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 6144 kB (expected 6144 kB)
+check sum: 29949952
+page check: 6062080 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 6144 kB (expected 6144 kB)
+check sum: 30515200
+page check: 6324224 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 8192 kB (expected 8192 kB)
+check sum: 29130752
+page check: 6586368 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 8192 kB (expected 8192 kB)
+check sum: 28975104
+page check: 6848512 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 8192 kB (expected 8192 kB)
+check sum: 29196288
+page check: 7110656 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 8192 kB (expected 8192 kB)
+check sum: 29941760
+page check: 7372800 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 8192 kB (expected 8192 kB)
+check sum: 28434432
+page check: 7634944 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 8192 kB (expected 8192 kB)
+check sum: 29827072
+page check: 7897088 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 8192 kB (expected 8192 kB)
+check sum: 21716992
+page check: 8159232 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 8192 kB (expected 8192 kB)
+check sum: 29237248
+page check: 8421376 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 10240 kB (expected 10240 kB)
+check sum: 9682944
+page check: 8683520 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 10240 kB (expected 10240 kB)
+check sum: 30752768
+page check: 8945664 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 10240 kB (expected 10240 kB)
+check sum: 20340736
+page check: 9207808 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 10240 kB (expected 10240 kB)
+check sum: 28803072
+page check: 9469952 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 10240 kB (expected 10240 kB)
+check sum: 29736960
+page check: 9732096 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 10240 kB (expected 10240 kB)
+check sum: 29188096
+page check: 9994240 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 10240 kB (expected 10240 kB)
+check sum: 31137792
+page check: 10256384 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 10240 kB (expected 10240 kB)
+check sum: 29581312
+page check: 10518528 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 12288 kB (expected 12288 kB)
+check sum: 29016064
+page check: 10780672 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 12288 kB (expected 12288 kB)
+check sum: 30253056
+page check: 11042816 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 12288 kB (expected 12288 kB)
+check sum: 30539776
+page check: 11304960 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 12288 kB (expected 12288 kB)
+check sum: 30851072
+page check: 11567104 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 12288 kB (expected 12288 kB)
+check sum: 28221440
+page check: 11829248 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 12288 kB (expected 12288 kB)
+check sum: 29851648
+page check: 12091392 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 12288 kB (expected 12288 kB)
+check sum: 27729920
+page check: 12353536 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 12288 kB (expected 12288 kB)
+check sum: 29933568
+page check: 12615680 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 14336 kB (expected 14336 kB)
+check sum: 29581312
+page check: 12877824 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 14336 kB (expected 14336 kB)
+check sum: 29196288
+page check: 13139968 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 14336 kB (expected 14336 kB)
+check sum: 29949952
+page check: 13402112 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 14336 kB (expected 14336 kB)
+check sum: 29687808
+page check: 13664256 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 14336 kB (expected 14336 kB)
+check sum: 29958144
+page check: 13926400 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 14336 kB (expected 14336 kB)
+check sum: 28188672
+page check: 14188544 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 14336 kB (expected 14336 kB)
+check sum: 29900800
+page check: 14450688 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 14336 kB (expected 14336 kB)
+check sum: 30326784
+page check: 14712832 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+check sum: 29327360
+page check: 14974976 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+check sum: 30269440
+page check: 15237120 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+check sum: 29859840
+page check: 15499264 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+check sum: 29876224
+page check: 15761408 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+check sum: 23314432
+page check: 16023552 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+check sum: 29417472
+page check: 16285696 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+check sum: 29270016
+page check: 16547840 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+check sum: 29769728
+page check: 16809984 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 18432 kB (expected 18432 kB)
+check sum: 18759680
+page check: 17072128 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 18432 kB (expected 18432 kB)
+check sum: 29548544
+page check: 17334272 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 18432 kB (expected 18432 kB)
+check sum: 30932992
+page check: 17596416 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 18432 kB (expected 18432 kB)
+check sum: 30760960
+page check: 17858560 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 18432 kB (expected 18432 kB)
+check sum: 19087360
+page check: 18120704 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 18432 kB (expected 18432 kB)
+check sum: 29253632
+page check: 18382848 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 18432 kB (expected 18432 kB)
+check sum: 29720576
+page check: 18644992 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 18432 kB (expected 18432 kB)
+check sum: 15630336
+page check: 18907136 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 20480 kB (expected 20480 kB)
+check sum: 29327360
+page check: 19169280 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 20480 kB (expected 20480 kB)
+check sum: 14131200
+page check: 19431424 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 20480 kB (expected 20480 kB)
+check sum: 30556160
+page check: 19693568 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 20480 kB (expected 20480 kB)
+check sum: 31686656
+page check: 19955712 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 20480 kB (expected 20480 kB)
+check sum: 29597696
+page check: 20217856 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 20480 kB (expected 20480 kB)
+check sum: 30867456
+page check: 20480000 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 20480 kB (expected 20480 kB)
+check sum: 30720000
+page check: 20742144 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 20480 kB (expected 20480 kB)
+check sum: 29212672
+page check: 21004288 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 22528 kB (expected 22528 kB)
+check sum: 29319168
+page check: 21266432 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 22528 kB (expected 22528 kB)
+check sum: 30277632
+page check: 21528576 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 22528 kB (expected 22528 kB)
+check sum: 15384576
+page check: 21790720 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 22528 kB (expected 22528 kB)
+check sum: 30564352
+page check: 22052864 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 22528 kB (expected 22528 kB)
+check sum: 26877952
+page check: 22315008 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 22528 kB (expected 22528 kB)
+check sum: 29696000
+page check: 22577152 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 22528 kB (expected 22528 kB)
+check sum: 29188096
+page check: 22839296 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 22528 kB (expected 22528 kB)
+check sum: 30261248
+page check: 23101440 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 24576 kB (expected 24576 kB)
+check sum: 29671424
+page check: 23363584 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 24576 kB (expected 24576 kB)
+check sum: 30777344
+page check: 23625728 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 24576 kB (expected 24576 kB)
+check sum: 29753344
+page check: 23887872 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 24576 kB (expected 24576 kB)
+check sum: 30261248
+page check: 24150016 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 24576 kB (expected 24576 kB)
+check sum: 29794304
+page check: 24412160 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 24576 kB (expected 24576 kB)
+check sum: 29949952
+page check: 24674304 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 24576 kB (expected 24576 kB)
+check sum: 28844032
+page check: 24936448 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 24576 kB (expected 24576 kB)
+check sum: 28680192
+page check: 25198592 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 26624 kB (expected 26624 kB)
+check sum: 28164096
+page check: 25460736 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 26624 kB (expected 26624 kB)
+check sum: 30130176
+page check: 25722880 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 26624 kB (expected 26624 kB)
+check sum: 30998528
+page check: 25985024 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 26624 kB (expected 26624 kB)
+check sum: 29884416
+page check: 26247168 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 26624 kB (expected 26624 kB)
+check sum: 25722880
+page check: 26509312 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 26624 kB (expected 26624 kB)
+check sum: 28770304
+page check: 26771456 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 26624 kB (expected 26624 kB)
+check sum: 29745152
+page check: 27033600 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 26624 kB (expected 26624 kB)
+check sum: 29597696
+page check: 27295744 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 28672 kB (expected 28672 kB)
+check sum: 29573120
+page check: 27557888 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 28672 kB (expected 28672 kB)
+check sum: 30449664
+page check: 27820032 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 28672 kB (expected 28672 kB)
+check sum: 30031872
+page check: 28082176 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 28672 kB (expected 28672 kB)
+check sum: 31727616
+page check: 28344320 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 28672 kB (expected 28672 kB)
+check sum: 26435584
+page check: 28606464 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 28672 kB (expected 28672 kB)
+check sum: 31227904
+page check: 28868608 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 28672 kB (expected 28672 kB)
+check sum: 31432704
+page check: 29130752 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 28672 kB (expected 28672 kB)
+check sum: 31776768
+page check: 29392896 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 30720 kB (expected 30720 kB)
+check sum: 29720576
+page check: 29655040 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 30720 kB (expected 30720 kB)
+check sum: 31285248
+page check: 29917184 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 30720 kB (expected 30720 kB)
+check sum: 31178752
+page check: 30179328 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 30720 kB (expected 30720 kB)
+check sum: 29949952
+page check: 30441472 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 30720 kB (expected 30720 kB)
+check sum: 25935872
+page check: 30703616 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 30720 kB (expected 30720 kB)
+check sum: 28295168
+page check: 30965760 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 30720 kB (expected 30720 kB)
+check sum: 30269440
+page check: 31227904 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 30720 kB (expected 30720 kB)
+check sum: 28672000
+page check: 31490048 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+check sum: 29433856
+page check: 31752192 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+check sum: 31563776
+page check: 32014336 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+check sum: 27303936
+page check: 32276480 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+check sum: 27697152
+page check: 32538624 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+check sum: 25083904
+page check: 32800768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+check sum: 31703040
+page check: 33062912 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+check sum: 30613504
+page check: 33325056 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+check sum: 29908992
+-- tlb_chase huge
+page check: 16384 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+address of cur_node: 0x7fa0e2200d80
+page check: 32768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+address of cur_node: 0x7fa0e2207540
+page check: 65536 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+address of cur_node: 0x7fa0e2207140
+page check: 131072 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+address of cur_node: 0x7fa0e22042c0
+page check: 262144 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+address of cur_node: 0x7fa0e2213d40
+page check: 524288 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+address of cur_node: 0x7fa0e2267980
+page check: 1048576 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+address of cur_node: 0x7fa0e22ba640
+page check: 2097152 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+address of cur_node: 0x7fa0e23327c0
+page check: 4194304 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 4096 kB (expected 4096 kB)
+address of cur_node: 0x7fa0e208fa00
+page check: 8388608 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 8192 kB (expected 8192 kB)
+address of cur_node: 0x7fa0e1ddff00
+page check: 16777216 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+address of cur_node: 0x7fa0e16be080
+page check: 33554432 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+address of cur_node: 0x7fa0e2076500
+page check: 67108864 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 65536 kB (expected 65536 kB)
+address of cur_node: 0x7fa0df0d1c80
+page check: 134217728 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 131072 kB (expected 131072 kB)
+address of cur_node: 0x7fa0e16f5b80
+page check: 268435456 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 262144 kB (expected 262144 kB)
+address of cur_node: 0x7fa0df62ff00
+page check: 536870912 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 524288 kB (expected 524288 kB)
+address of cur_node: 0x7fa0c70dcdc0
+page check: 1073741824 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 1048576 kB (expected 1048576 kB)
+address of cur_node: 0x7fa0d0203840
+-- perf tlb_stride small step=1
+Events disabled
+page check: 32768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+check sum: 86343680
+Events disabled
+page check: 32768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+check sum: 86245376
+-- perf tlb_stride small step=1017
+Events disabled
+page check: 33325056 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+check sum: 10125312
+Events disabled
+page check: 33325056 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+check sum: 10141696
+-- perf tlb_chase small size=2097152
+Events disabled
+page check: 2097152 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x7d3013546cc0
+Events disabled
+page check: 2097152 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x769f24504b80
+-- perf tlb_chase small size=16777216
+Events disabled
+page check: 16777216 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x7d182a4e19c0
+Events disabled
+page check: 16777216 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x7456c029e740
+-- perf tlb_chase small size=268435456
+Events disabled
+page check: 268435456 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x7f7422afc280
+Events disabled
+page check: 268435456 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 0 kB (expected 0 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x7648050613c0
+-- perf tlb_stride huge step=1
+Events disabled
+page check: 32768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+Events enabled
+Events disabled
+check sum: 86286336
+Events disabled
+page check: 32768 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+Events enabled
+Events disabled
+check sum: 86417408
+-- perf tlb_stride huge step=1017
+Events disabled
+page check: 33325056 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+Events enabled
+Events disabled
+check sum: 29868032
+Events disabled
+page check: 33325056 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 32768 kB (expected 32768 kB)
+Events enabled
+Events disabled
+check sum: 29917184
+-- perf tlb_chase huge size=2097152
+Events disabled
+page check: 2097152 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x70a70eb39480
+Events disabled
+page check: 2097152 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 2048 kB (expected 2048 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x729de5000980
+-- perf tlb_chase huge size=16777216
+Events disabled
+page check: 16777216 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x72cc8b76bbc0
+Events disabled
+page check: 16777216 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 16384 kB (expected 16384 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x761b38cca500
+-- perf tlb_chase huge size=268435456
+Events disabled
+page check: 268435456 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 262144 kB (expected 262144 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x7d2721a28400
+Events disabled
+page check: 268435456 bytes, AnonHugePages change 0 kB, Private_Hugetlb change 262144 kB (expected 262144 kB)
+Events enabled
+Events disabled
+address of cur_node: 0x70cfcbceb8c0

@@ -1,0 +1,12 @@
+[  8%] Built target branch
+[ 16%] Built target chase
+[ 25%] Built target l1_assoc
+[ 33%] Built target utils
+[ 41%] Built target cache_probe
+[ 50%] Built target probe_stability
+[ 58%] Built target thrasher
+[ 66%] Built target stream
+[ 75%] Built target bw_probe
+[ 83%] Built target bw_probe_stability
+[ 91%] Built target tlb_stride
+[100%] Built target tlb_chase

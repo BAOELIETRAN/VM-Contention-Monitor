@@ -5,10 +5,10 @@ namespace{
     constexpr std::size_t g_min_calib_loads = 100000;
     // max # of nodes to test
     constexpr std::size_t g_max_calib_loads = 4000000;
-    // target len of each call in ns
-    constexpr std::size_t g_target_ns_per_call = 1000000;
+    // target len of each call (1 round of chase) in ns - 50ms
+    constexpr std::size_t g_target_ns_per_call = 50000000;
     constexpr std::size_t g_min_loads_per_call = 1000;
-    constexpr std::size_t g_max_loads_per_call = 2000000;
+    constexpr std::size_t g_max_loads_per_call = 100000000;
 }
 
 struct alignas(g_alignment) cache_line_node{
@@ -88,8 +88,8 @@ std::size_t get_num_loads(cache_line_node*& cur_node, std::size_t buffer_len, do
     double raw_loads = g_target_ns_per_call / cur_time_per_load;
     double rounded_loads = std::round(raw_loads / 1000.0) * 1000.0;
     std::size_t loads = static_cast<std::size_t>(rounded_loads);
-    std::size_t m_loads_per_call = std::clamp(loads, g_min_loads_per_call, g_max_loads_per_call);
-    return m_loads_per_call;
+    std::size_t loads_per_call = std::clamp(loads, g_min_loads_per_call, g_max_loads_per_call);
+    return loads_per_call;
 }
 
 int main(int argc, char* argv[]){
@@ -97,17 +97,28 @@ int main(int argc, char* argv[]){
         std::vector<std::size_t> buffer_size_list{};
         std::size_t base_size = 16 * 1024;              // 16kB
         std::size_t sweep = 1;
-        while (sweep <= 17){
+        std::size_t count = 0;
+        while (count <= 16){
             buffer_size_list.push_back(base_size * sweep);
-            sweep ++;
+            // double each time
+            sweep *= 2;
+            count ++;
         }
         if (argc == 2 && std::string_view{argv[1]} == "--header"){
             std::cout << "page_mode,array_size_bytes,ns_per_step" << '\n';
             return EXIT_SUCCESS;
         }
-        if (argc != 2){
-            std::cerr << "Usage: ./tlb_chase <page_mode: small/huge>" << '\n';
+        if (argc != 2 && argc != 3){
+            std::cerr << "Usage: ./tlb_chase <page_mode: small/huge> <optional_size_bytes: run only this size>" << '\n';
             return EXIT_FAILURE;
+        }
+        // only one size (used by perf stat in the run script)
+        if (argc == 3){
+            std::size_t one_size = std::stoull(argv[2]);
+            if (one_size < 2 * sizeof(cache_line_node) || one_size % sizeof(cache_line_node) != 0){
+                throw std::invalid_argument("size must be a multiple of 64 bytes, at least 128");
+            }
+            buffer_size_list = {one_size};
         }
         std::string page_mode_str{argv[1]};
         auto cur_page_mode = (page_mode_str == "small")? page_mode::small : page_mode::huge;
@@ -115,16 +126,23 @@ int main(int argc, char* argv[]){
             std::cerr << "Usage: page mode is small or huge" << '\n';
             return EXIT_FAILURE;
         }
+        double num_tsc_ticks_per_ns = get_num_tsc_ticks_per_ns();
         for (auto& buffer_size : buffer_size_list){
+            auto pages_before = count_huge_page_kb();
             void* raw_buffer = alloc_buffer(buffer_size, cur_page_mode);
             auto* buffer = static_cast<cache_line_node*>(raw_buffer);
             cache_line_node* cur_node = &buffer[0];
             std::size_t buffer_len = buffer_size / sizeof(cache_line_node);
-            double num_tsc_ticks_per_ns = get_num_tsc_ticks_per_ns();
-            double num_loads = get_num_loads(cur_node, buffer_len, num_tsc_ticks_per_ns);
+            build_chain(buffer, buffer_len);
+            // every node is written now --> check we got the page size we asked for
+            check_page_mode(pages_before, buffer_size, cur_page_mode);
+            std::size_t num_loads = get_num_loads(cur_node, buffer_len, num_tsc_ticks_per_ns);
+            perf_counting(true);
             double avg_ns_per_load = chase_ns_per_load(cur_node, num_loads, num_tsc_ticks_per_ns);
+            perf_counting(false);
             std::cout << page_mode_str << ',' << buffer_size << ',' << avg_ns_per_load << '\n';
             free_buffer(raw_buffer, buffer_size);
+            std::cerr << "address of cur_node: " << cur_node << '\n';
         }
     }
     catch(const std::exception& e){

@@ -930,3 +930,15 @@ Phase 3:
                 - 4 KB pages: misses are expected.
                 - 2 MB pages: no misses.
             --> clearly show the improvement of using big page size.
+        - we use perf_counting(on/off) to count perf stat for the chase only.
+            - perf stat gives us counts of hardware events.
+            Event	                        Counts	                                            Tells us
+            cycles	                        CPU clock cycles	                                total time, in cycles
+            dtlb_load_misses.stlb_hit	    loads that missed the L1 dTLB but hit the STLB	    cheap misses
+            dtlb_load_misses.walk_completed	loads that missed both TLBs and did a page walk	    expensive misses
+            dtlb_load_misses.walk_active	cycles during which a page walk was running	        time lost to page walks
+    - analyze tlb.png:
+        - for striding, we can see that using big page really improves the performance.
+            - big page --> less time spending on waiting for TLB misses --> can do more increments per second.
+        - for random pointer chase, we can see that using big page does help improve the latency, but waiting for cache misses dominates the latency gap.
+        --> in general, using big pages does help improving the performance.

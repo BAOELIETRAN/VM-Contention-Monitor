@@ -19,6 +19,12 @@
 #include <limits>
 #include <linux/mman.h>
 #include <sys/mman.h>
+#include <unistd.h>
+#include <cstdlib>
+#include <cstring>
+#include <string>
+#include <string_view>
+#include <utility>
 
 namespace fs = std::filesystem;
 
@@ -49,5 +55,16 @@ void free_buffer(void* buffer_ptr, std::size_t num_bytes);
     @brief: check how much of the current program's memory is stored in 2MB pages
 */
 std::pair<std::size_t, std::size_t> count_huge_page_kb();
+/*
+    @brief: check that a buffer really got the page size we asked for, throw if not
+    @param before: count_huge_page_kb() taken BEFORE alloc_buffer
+    @note: call it AFTER every page of the buffer was touched (pages only exist once touched)
+*/
+void check_page_mode(std::pair<std::size_t, std::size_t> before, std::size_t num_bytes, page_mode mode);
+/*
+    @brief: turn perf stat counting on/off, so perf only counts the timed part
+    @note: does nothing unless the run script sets PERF_CTL_FD (see scripts/run_tlb.sh)
+*/
+void perf_counting(bool on);
 
 #endif
