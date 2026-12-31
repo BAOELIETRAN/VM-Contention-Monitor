@@ -919,6 +919,14 @@ Phase 3:
             TLB	                    Holds	                Slots
             L1 dTLB, part A	    4 KB pages only	            128
             L1 dTLB, part B	    2 MB pages only	            32
-            L2 STLB	            4 KB or 2 MB pages	        ~1024-2048
+            L2 STLB	            4 KB or 2 MB pages	        up to 2048 for 4KB, 1024 for 2MB
             --> if we find a 2MB-page translation, CPU will check L1 dTLB part B first, then L2 STLB, then if still can not find the translation, then it will find it in the page table.
-        - P cores and E cores have different TLBs.
+        - P cores and E cores have different TLBs.  
+        - like usual, we will run this task on a p-core.
+        - for striding:
+            - we want to see the affect of big page size --> we want to have more TLB misses with small page size.
+            --> we should access more pages than the reach of the TLB.
+            - we choose the number of accesses such that:
+                - 4 KB pages: misses are expected.
+                - 2 MB pages: no misses.
+            --> clearly show the improvement of using big page size.

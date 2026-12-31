@@ -14,6 +14,8 @@ std::uint64_t tsc_end_helper(unsigned int* aux){
 }
 
 void* alloc_buffer(std::size_t num_bytes, page_mode mode){
+    std::size_t big_page_size = 2 * 1024 * 1024;
+    num_bytes = (num_bytes / big_page_size + (num_bytes % big_page_size == 0)) * big_page_size; 
     void* buffer{};
     if (mode == page_mode::small){
         buffer = mmap(  
@@ -28,14 +30,16 @@ void* alloc_buffer(std::size_t num_bytes, page_mode mode){
             throw std::runtime_error("failed to allocate buffer");
         }
         // no big page backed
-        madvise(buffer, num_bytes, MADV_NOHUGEPAGE);
+        if (madvise(buffer, num_bytes, MADV_NOHUGEPAGE) != 0){
+            throw std::runtime_error("failed to prevent big page backing");
+        }
     }
     else if (mode == page_mode::huge){
         buffer = mmap(
                         nullptr,
                         num_bytes,
                         PROT_READ | PROT_WRITE,
-                        MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGE_2MB,
+                        MAP_PRIVATE | MAP_ANONYMOUS | MAP_HUGETLB | MAP_HUGE_2MB,
                         -1, 
                         0
                     );
@@ -48,6 +52,8 @@ void* alloc_buffer(std::size_t num_bytes, page_mode mode){
 }
 
 void free_buffer(void* buffer_ptr, std::size_t num_bytes){
+    std::size_t big_page_size = 2 * 1024 * 1024;
+    num_bytes = (num_bytes / big_page_size + (num_bytes % big_page_size == 0)) * big_page_size; 
     if (munmap(buffer_ptr, num_bytes) != 0){
         throw std::runtime_error("failed to de-allocate buffer");
     }

@@ -16,6 +16,7 @@
 #include <algorithm>
 #include <cmath>
 #include <sstream>
+#include <limits>
 #include <linux/mman.h>
 #include <sys/mman.h>
 
