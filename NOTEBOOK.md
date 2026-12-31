@@ -942,3 +942,8 @@ Phase 3:
             - big page --> less time spending on waiting for TLB misses --> can do more increments per second.
         - for random pointer chase, we can see that using big page does help improve the latency, but waiting for cache misses dominates the latency gap.
         --> in general, using big pages does help improving the performance.
+        --> TLB misses is also a problem to consider for neighbour contention:
+            - Each core has its own TLB, so a neighbour can't remove our entries.
+            - But page tables are also stored in the shared L3. A neighbour that fills L3 pushes them out, so our page walks get slower.
+            - 4 KB pages: many page walks, all slowed down. 2 MB pages: almost no page walks.
+            (but if a neighbour runs on our core --> it can remove our TLB entries --> also raise runtime --> another sign of contention).
