@@ -947,3 +947,23 @@ Phase 3:
             - But page tables are also stored in the shared L3. A neighbour that fills L3 pushes them out, so our page walks get slower.
             - 4 KB pages: many page walks, all slowed down. 2 MB pages: almost no page walks.
             (but if a neighbour runs on our core --> it can remove our TLB entries --> also raise runtime --> another sign of contention).
+- NUMA:
+    - non-uniform memory architecture.
+    - used in big machines.
+    - in the simplest form of NUMA, a processor can have local memory --> cheaper to access than accessing memory local to other processors.
+    - diff NUMA architectures:
+        - starting problem:
+            - as we may know, all cores need to go through a shared memory controller to get to RAM.
+            - cons: cause the bottlneck when more cores using that.
+        - direct interconnects:
+            - each core has its own directly attached RAM.
+            - each core connects to its neighbouring CPUs by a fast point-to-point link.
+            --> if a core needs data on another core's RAM, it needs to make a request over the link.
+            - cons: we want the topology to be as small as possible --> less direct links --> more latency between distant cores.
+        - shared memory across seperate boxes (large-scale NUMA):
+            - multiple server boxes wired together using a high-speed interconnect --> those boxes can boot one OS and share one global memory address space --> act like a giant computer.
+            - if a cpu on node A reads a memory address that physically lives in node B's RAM -- the interconnect controller on node A requests data from node B's interconnect controller without network socket or MPI.
+            - cons: expensive hardware + interconnect can get congested under heavy traffic.
+    - OS support for NUMA:
+        - without striping: pages for a program got allocated on a core's local memory, and when that program got migrated to another core --> memory now is remote.
+        - with striping (interleaving): OS spreads a program's memory pages evenly across all NUMA nodes --> when a program got migrated due to load balancing, latency penalty is not too painful.
