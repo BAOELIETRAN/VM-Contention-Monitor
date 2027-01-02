@@ -983,4 +983,5 @@ Phase 3:
                 - each cluster has its own memory controller to access a portion of shared RAM.
             - for normal laptop chip:
                 - 1 cluster.
-                - 1 memory controller.
+                - 1 memory controller --> equal latency to RAM.
+                --> normal laptop does not have NUMA, it has UMA instead.
