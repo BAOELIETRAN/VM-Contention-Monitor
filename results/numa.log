@@ -1,0 +1,15 @@
+date: 2027-01-01T22:47:21-05:00 repeats=1
+cpu: Intel(R) Core(TM) Ultra 7 258V
+cpu nodes: 0   memory nodes: 0
+governor (cpu0): powersave
+--- numactl --hardware (node distances: 10 = local, bigger = farther)
+available: 1 nodes (0)
+node 0 cpus: 0 1 2 3 4 5 6 7
+node 0 size: 31199 MB
+node 0 free: 7324 MB
+node distances:
+node     0 
+   0:   10 
+---
+WARNING: only 1 memory node --> no remote memory here, only local is measured
+-- cpu node 0 (cpu 0), memory node 0, run 1

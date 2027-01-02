@@ -949,7 +949,7 @@ Phase 3:
             (but if a neighbour runs on our core --> it can remove our TLB entries --> also raise runtime --> another sign of contention).
 - NUMA:
     - non-uniform memory architecture.
-    - used in big machines.
+    - also used in big machines.
     - in the simplest form of NUMA, a processor can have local memory --> cheaper to access than accessing memory local to other processors.
     - diff NUMA architectures:
         - starting problem:
@@ -967,3 +967,20 @@ Phase 3:
     - OS support for NUMA:
         - without striping: pages for a program got allocated on a core's local memory, and when that program got migrated to another core --> memory now is remote.
         - with striping (interleaving): OS spreads a program's memory pages evenly across all NUMA nodes --> when a program got migrated due to load balancing, latency penalty is not too painful.
+    - socket:
+        - not network socket -- network socket is a software endpoint (IP + port) used for TCP/UDP communication.
+        - CPU socket:
+            - a slot on the motherboard to put CPU chip in.
+            - ![alt text](image/cpu_socket.png)
+            - 2-socket machine = a server that has 2 physical processor chips installed on the same motherboard, and each has its directly attached RAM --> 2-node NUMA system.
+        - multi-socket machine (classic NUMA): 
+            - two or more physical CPU chips on the same motherboard -- each has its own RAM.
+            - use a fast interconnect link between CPU chips to cross data from RAM of socket 0 to socket 1's RAM.
+        - single-socket machine, multi-NUMA:
+            - for massive server chip:
+                - multiple cores inside (e.g. 64, 128, ...).
+                - those are divided into clusters (1 cluster = 1 NUMA node = 1 group of cores).
+                - each cluster has its own memory controller to access a portion of shared RAM.
+            - for normal laptop chip:
+                - 1 cluster.
+                - 1 memory controller.
